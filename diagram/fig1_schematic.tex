@@ -1,0 +1,48 @@
+\documentclass[border=2pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\begin{document}
+\begin{tikzpicture}[
+  font=\small,
+  box/.style={draw=black!70, rounded corners=2pt, align=center, minimum height=1.05cm, text width=3.05cm, inner sep=3pt},
+  pbox/.style={box, fill=black!4},
+  cbox/.style={box, fill=red!6, draw=red!55!black},
+  lab/.style={font=\small\bfseries, anchor=west},
+  note/.style={font=\footnotesize, align=left, text width=3.3cm, anchor=west, text=black!75},
+  arr/.style={-{Latex[length=2mm]}, thick, black!70},
+  carr/.style={-{Latex[length=2mm]}, thick, red!55!black}
+]
+% ---------------- Row (a): hide
+\node[lab] at (-0.2, 0.95) {(a) Hide};
+\node[pbox] (a1) at (1.6,0) {Private estimate $s_i$};
+\node[pbox, right=0.55cm of a1] (a2) {Post $y_i = s_i$\\(nothing displayed)};
+\node[pbox, right=0.55cm of a2] (a3) {Pre-exposure mean $m_s$};
+\draw[arr] (a1) -- (a2); \draw[arr] (a2) -- (a3);
+\node[note, right=0.25cm of a3] {Independent errors;\\no social information.};
+% ---------------- Row (b): show
+\node[lab] at (-0.2, -1.55) {(b) Show};
+\node[pbox] (b1) at (1.6,-2.5) {Private estimate $s_i$\\[-1pt]and display $d_i$};
+\node[pbox, right=0.55cm of b1] (b2) {Post $y_i=\alpha_i s_i$\\$+\,(1-\alpha_i)\,d_i+\varepsilon_i$};
+\node[pbox, right=0.55cm of b2] (b3) {Posted mean $m_y$};
+\draw[arr] (b1) -- (b2); \draw[arr] (b2) -- (b3);
+\node[note, right=0.25cm of b3] {Errors move toward\\what was displayed.};
+% ---------------- Row (c): show and correct
+\node[lab] at (-0.2, -4.05) {(c) Show and correct};
+\node[pbox] (c1) at (1.6,-5.0) {Private estimate $s_i$\\[-1pt]and display $d_i$};
+\node[pbox, right=0.55cm of c1] (c2) {Post $y_i$ (as in b)};
+\node[cbox, right=0.55cm of c2] (c3) {Estimated pre-exposure\\mean $m_d+u\,(m_y-m_d)$};
+\node[cbox, below=0.45cm of c1] (c4) {Exposure record: $\sum_i d_i$\\(or the display rule);\\$d_i$ by viewer for audits};
+\node[cbox, below=0.45cm of c3] (c5) {Dial $u\ge1$ chosen for\\the platform's loss};
+\node[cbox, below=0.45cm of c5] (c6) {Calibration: hidden arm\\or elicit-then-show crowds};
+\draw[arr] (c1) -- (c2); \draw[arr] (c2) -- (c3);
+\draw[carr] (c1) -- (c4);
+\draw[carr] (c4) -- (c5);
+\draw[carr] (c2.south) -- (c2.south |- c5.west);
+\draw[carr] (c6) -- node[right, font=\footnotesize, text=red!55!black] {estimates $u$} (c5);
+\draw[carr] (c5) -- (c3);
+\node[note, right=0.25cm of c3] {Posts kept for users;\\estimate reported\\with its uncertainty.};
+\end{tikzpicture}
+\end{document}
